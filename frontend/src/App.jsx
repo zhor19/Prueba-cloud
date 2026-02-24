@@ -23,13 +23,26 @@ export default function App() {
     loadItems();
   }
 
+  async function deleteLastItem() {
+    const res = await fetch(`${API_URL}/api/items/last`, {
+      method: "DELETE",
+    });
+
+    if (res.ok) {
+      loadItems();
+    } else {
+      alert("No hay tareas que borrar");
+    }
+  }
+
   useEffect(() => {
     loadItems();
   }, []);
 
   return (
     <div style={{ padding: "20px", fontFamily: "Arial" }}>
-      <h1>Actividad DPL Fullstack</h1>
+      <header><h1>Actividad DPL Fullstack</h1></header>
+
       <form onSubmit={addItem}>
         <input
           value={title}
@@ -37,6 +50,14 @@ export default function App() {
           placeholder="Nueva tarea"
         />
         <button>Añadir</button>
+
+        <button
+          type="button"
+          onClick={deleteLastItem}
+          style={{ color: "red" }}
+        >
+          Borrar Última
+        </button>
       </form>
       <ul>
         {items.map((item) => (

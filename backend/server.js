@@ -38,6 +38,14 @@ app.post("/api/items", (req, res) => {
   res.status(201).json({ item: newItem });
 });
 
+app.delete("/api/items/last", (req, res) => {
+  if (items.length === 0) {
+    return res.status(404).json({ error: "No hay tareas" });
+  }
+  const removedItem = items.pop();
+  res.json({ message: "Tarea eliminada", item: removedItem });
+});
+
 app.listen(PORT, () => {
   console.log(`Backend running on port ${PORT}`);
 });
